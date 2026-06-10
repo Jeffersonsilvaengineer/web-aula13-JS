@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Carro - Estacionamento</title>
+    <script>
+        window.onload = inicio;
+
+        let carros = [];
+
+        function inicio() {
+            document.getElementById('btnCadastrar').addEventListener('click', cadastrarCarro);
+        }
+
+        function cadastrarCarro() {
+            let placa = document.getElementById('placa').value.trim().toUpperCase();
+            let marca = document.getElementById('marca').value.trim();
+            let modelo = document.getElementById('modelo').value.trim();
+
+            if (placa === "" || marca === "" || modelo === "") {
+                alert('Preencha placa, marca e modelo.');
+                return;
+            }
+
+            let agora = new Date();
+
+            let carro = {
+                horarioEntrada: agora,
+                placa: placa,
+                marca: marca,
+                modelo: modelo
+            };
+
+            carros.push(carro);
+            atualizarTabela();
+            limparCampos();
+        }
+
+        function atualizarTabela() {
+            let corpoTabela = document.getElementById('corpoTabela');
+            corpoTabela.innerHTML = "";
+
+            carros.forEach(function (carro) {
+                let horario = carro.horarioEntrada.toLocaleTimeString('pt-BR', {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                });
+
+                corpoTabela.innerHTML += `
+                    <tr>
+                        <td>${horario}</td>
+                        <td>${carro.placa}</td>
+                        <td>${carro.marca}</td>
+                        <td>${carro.modelo}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        function limparCampos() {
+            document.getElementById('placa').value = "";
+            document.getElementById('marca').value = "";
+            document.getElementById('modelo').value = "";
+            document.getElementById('placa').focus();
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Cadastro de Carro no Estacionamento</h2>
+
+    <label for="placa">Placa:</label>
+    <input type="text" id="placa" placeholder="Ex: ABC-1234">
+    <br><br>
+
+    <label for="marca">Marca:</label>
+    <input type="text" id="marca" placeholder="Ex: Volkswagen">
+    <br><br>
+
+    <label for="modelo">Modelo:</label>
+    <input type="text" id="modelo" placeholder="Ex: Polo">
+    <br><br>
+
+    <button id="btnCadastrar">Cadastrar</button>
+
+    <hr>
+
+    <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Horário entrada</th>
+                <th>Placa</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+            </tr>
+        </thead>
+        <tbody id="corpoTabela"></tbody>
+    </table>
+</body>
+
+</html>
